@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Manager</title>
+</head>
+
+<body>
+
+<h2>Add Student</h2>
+
+<form id="studentForm">
+
+Name:
+<input type="text" id="name" required>
+<br><br>
+
+Email:
+<input type="text" id="email" required>
+<br><br>
+
+<button type="submit">Add Student</button>
+
+</form>
+
+<br>
+
+<div id="message"></div>
+
+<br>
+
+<button onclick="loadStudents()">View All Students</button>
+
+<br><br>
+
+<div id="studentsTable"></div>
+
+
+<script>
+
+document.getElementById("studentForm").addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+
+    fetch("/save?name=" + name + "&email=" + email, {
+        method: "POST"
+    })
+    .then(res => res.text())
+    .then(data => {
+
+        document.getElementById("message").innerHTML =
+        "<span style='color:green;font-weight:bold'>Student Added Successfully!</span>";
+
+    });
+
+});
+
+
+function loadStudents(){
+
+fetch("/students")
+.then(res => res.text())
+.then(data => {
+
+document.getElementById("studentsTable").innerHTML = data;
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
